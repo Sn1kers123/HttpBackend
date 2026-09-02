@@ -113,8 +113,8 @@ void TcpServer::ClientManage()
 
 	while (true)
 	{
-		SOCKET client = accept(listenSocket_, reinterpret_cast<sockaddr*>(&clientAddr), &clientAddrSize);
-		if (client == INVALID_SOCKET)
+		SOCKET clientSocket = accept(listenSocket_, reinterpret_cast<sockaddr*>(&clientAddr), &clientAddrSize);
+		if (clientSocket == INVALID_SOCKET)
 		{
 			std::cerr << "accept() failed: "
 				<< WSAGetLastError()
@@ -122,7 +122,9 @@ void TcpServer::ClientManage()
 			continue;
 		}
 		std::cout << "Client connected!\n";
-		PrintClientIP(client);
+		PrintClientIP(clientSocket);
+		ClientSession session(clientSocket);
+		session.Run();
 	}
 }
 
