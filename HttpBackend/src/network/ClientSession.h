@@ -3,7 +3,8 @@
 #include <WinSock2.h>
 #include <WS2tcpip.h>
 #include <iostream>
-#include "../http/parser/HttpReader.h"
+#include "../http/reader/HttpReader.h"
+#include "../http/parser/HttpParser.h"
 
 class ClientSession
 {
