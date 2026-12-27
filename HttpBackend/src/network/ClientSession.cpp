@@ -32,7 +32,36 @@ void ClientSession::Run()
             std::cout << "Invalid request!\n";
             break;
         }
-        std::cout << rawRequest.request << "\n";
+
+        HttpParser parser;
+        HttpParseResult request = parser.Parse(std::move(rawRequest.request));
+
+        if (request.status == HttpParseStatus::Ok)
+        {
+            std::cout << "Method: "
+                << MethodToString(request.request.method)
+                << '\n';
+
+            std::cout << "Path: "
+                << request.request.path
+                << '\n';
+
+            std::cout << "Version: "
+                << request.request.version
+                << '\n';
+
+            for (const auto& [key, value] : request.request.headers)
+            {
+                std::cout << key
+                    << ": "
+                    << value
+                    << '\n';
+            }
+
+            std::cout << request.request.body << "\n";
+        }
+
+       
     }
 
     closesocket(clientSocket_);

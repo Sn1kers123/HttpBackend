@@ -90,7 +90,7 @@ std::size_t HttpReader::FindBodyStart() const
 
 ContentLengthResult HttpReader::GetContentLength(std::size_t headerEnd) const
 {
-    constexpr std::string_view kContentLength = "Content-Length: ";
+    constexpr std::string_view kContentLength = "Content-Length:";
     auto contentLengthPos = buffer.find(kContentLength);
 
     ContentLengthResult result{};
